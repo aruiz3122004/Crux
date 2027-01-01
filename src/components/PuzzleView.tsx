@@ -329,7 +329,7 @@ export function PuzzleView({
   const activeWordStatus = activeWord ? wordStatuses[activeWord.id] : 'empty';
 
   return (
-    <main className="h-[calc(100dvh-3.5rem)] lg:h-auto lg:min-h-[calc(100dvh-3.5rem)] max-w-6xl mx-auto px-2.5 sm:px-6 pt-2.5 sm:pt-5 pb-2 lg:pb-12 flex flex-col lg:block overflow-hidden lg:overflow-visible">
+    <main className="h-[calc(100dvh-3.5rem-env(safe-area-inset-top,0px))] lg:h-auto lg:min-h-[calc(100dvh-3.5rem)] max-w-6xl mx-auto px-2.5 sm:px-6 pt-2.5 sm:pt-5 pb-2 lg:pb-12 flex flex-col lg:block overflow-hidden lg:overflow-visible">
       {/* Desktop 2-column split / Mobile native locked-viewport layout */}
       <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_410px] gap-2.5 lg:gap-8 lg:items-start">
         {/* Main Board Column */}

@@ -39,8 +39,8 @@ export function TopBar({
   const isPuzzle = mode === 'puzzle';
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-[#F7F7F5]/95 dark:bg-[#111214]/95 backdrop-blur-md border-b border-stone-200/80 dark:border-zinc-800/90 shrink-0">
-      <div className="max-w-6xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-30 pt-safe bg-[#F7F7F5]/95 dark:bg-[#111214]/95 backdrop-blur-md border-b border-stone-200/80 dark:border-zinc-800/90 shrink-0">
+      <div className="max-w-6xl mx-auto h-14 px-3 sm:px-6 flex items-center justify-between gap-2">
         {/* Left zone */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           {isPuzzle ? (

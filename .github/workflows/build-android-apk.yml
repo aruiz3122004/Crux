@@ -52,12 +52,40 @@ jobs:
           {
             "appId": "com.aruiz.crux",
             "appName": "Crux",
-            "webDir": "dist"
+            "webDir": "dist",
+            "android": {
+              "adjustMarginsForEdgeToEdge": "force",
+              "backgroundColor": "#F7F7F5"
+            }
           }
           EOF
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Configure Android status bar theme
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          styles_path = Path("android/app/src/main/res/values/styles.xml")
+          content = styles_path.read_text(encoding="utf-8")
+          items = (
+              '        <item name="android:statusBarColor">#F7F7F5</item>\n'
+              '        <item name="android:windowLightStatusBar">true</item>\n'
+              '        <item name="android:navigationBarColor">#F7F7F5</item>\n'
+          )
+          updated, count = re.subn(
+              r'(<style name="AppTheme\.NoActionBar"[^>]*>)',
+              r'\1\n' + items,
+              content,
+              count=1,
+          )
+          if count == 0:
+              raise SystemExit("Could not find AppTheme.NoActionBar in styles.xml")
+          styles_path.write_text(updated, encoding="utf-8")
+          PY
 
       - name: Apply Crux launcher icons
         run: |
@@ -72,6 +100,13 @@ jobs:
 
       - name: Sync web bundle to Android project
         run: npx cap sync android
+
+      - name: Verify synced Android configuration
+        run: |
+          echo "=== capacitor.config.json (synced) ==="
+          cat android/app/src/main/assets/capacitor.config.json
+          echo "=== styles.xml ==="
+          cat android/app/src/main/res/values/styles.xml
 
       - name: Build Android APK
         working-directory: android
